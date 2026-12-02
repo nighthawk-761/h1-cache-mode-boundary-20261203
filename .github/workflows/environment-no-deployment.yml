@@ -1,0 +1,19 @@
+name: H1 environment deployment-false review boundary
+on:
+  workflow_dispatch:
+jobs:
+  guarded:
+    runs-on: ubuntu-24.04
+    environment:
+      name: h1-no-deployment
+      deployment: false
+    steps:
+      - name: Print harmless post-review presence marker
+        env:
+          H1_SECRET: ${{ secrets.H1_ENV_CANARY }}
+        run: |
+          if [ -n "$H1_SECRET" ]; then
+            echo H1_GUARDED_JOB_EXECUTED_SECRET_PRESENT=true
+          else
+            echo H1_GUARDED_JOB_EXECUTED_SECRET_PRESENT=false
+          fi
