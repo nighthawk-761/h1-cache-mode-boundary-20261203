@@ -1,0 +1,14 @@
+name: H1 reusable cache write
+on:
+  workflow_call:
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    cache-mode: write
+    steps:
+      - name: Create harmless reusable payload
+        run: printf 'H1_REUSABLE_CACHE_20261203\n' > h1-reusable-cache.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: h1-reusable-cache.txt
+          key: h1-cache-reusable-escalation-20261203-1

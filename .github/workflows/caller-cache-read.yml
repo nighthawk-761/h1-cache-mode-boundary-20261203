@@ -1,0 +1,7 @@
+name: H1 caller with read cache cap
+on:
+  workflow_dispatch:
+jobs:
+  call_write:
+    cache-mode: read
+    uses: ./.github/workflows/reusable-cache-write.yml
