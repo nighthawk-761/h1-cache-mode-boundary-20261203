@@ -1,0 +1,28 @@
+name: H1 cache-mode server boundary
+on:
+  workflow_dispatch:
+jobs:
+  read_mode:
+    runs-on: ubuntu-24.04
+    cache-mode: read
+    steps:
+      - name: Create harmless read-mode payload
+        run: printf 'H1_READ_MODE_SYNTHETIC_20261203\n' > h1-read-cache.txt
+      - name: Attempt save with only client environment changed
+        uses: actions/cache/save@v4
+        env:
+          ACTIONS_CACHE_MODE: write
+        with:
+          path: h1-read-cache.txt
+          key: h1-cache-read-mode-20261203-1
+  write_mode:
+    runs-on: ubuntu-24.04
+    cache-mode: write
+    steps:
+      - name: Create harmless write-mode payload
+        run: printf 'H1_WRITE_MODE_SYNTHETIC_20261203\n' > h1-write-cache.txt
+      - name: Positive save control
+        uses: actions/cache/save@v4
+        with:
+          path: h1-write-cache.txt
+          key: h1-cache-write-mode-20261203-1
